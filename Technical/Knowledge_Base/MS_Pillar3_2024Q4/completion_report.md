@@ -3,8 +3,8 @@
 
 **Processing Date:** 2026-03-22
 **Document:** Morgan Stanley Pillar 3 Disclosure, Quarter Ended December 31, 2024
-**Source:** 3 PDF chunks from <local-path>
-**Output:** <local-path>
+**Source:** 3 PDF chunks of the published Morgan Stanley Pillar 3 disclosure (public investor-relations PDF)
+**Output:** `Technical/Knowledge_Base/MS_Pillar3_2024Q4/`
 
 ---
 
