@@ -46,7 +46,7 @@ NAV: list[tuple[str, str]] = [
     ("Overview",     "/"),            # Landing / brand home
     ("Explore",      "/explorer"),    # real Plotly browser over the slice
     ("Institutions", "/institutions"),# name/RSSD lookup over the active-institutions slice
-    ("Failures",     "/failures"),    # FDIC/Robin bank-failure explorer over the slice
+    ("Failures",     "/failures"),    # FDIC/Failing Banks bank-failure explorer over the slice
     ("Dictionary",  "/dictionary"),  # searchable variable catalog over the dict taxonomy slice
     ("Data",        "/data"),        # downloads of the real slice tables (CSV/Parquet)
     ("Sources",     "/sources"),     # annotated directory of official data suppliers

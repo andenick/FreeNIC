@@ -1,4 +1,4 @@
-"""Pure-ASGI telemetry middleware (Carson Telemetry Standard §4).
+"""Pure-ASGI telemetry middleware (Telemetry Standard §4).
 
 ``ASGIMiddleware(app, service=...)`` records exactly one ``usage_events`` row
 per HTTP request. It is a plain ASGI callable — it does NOT import FastAPI or

@@ -41,8 +41,8 @@ PHASES = [
     "26_ingest_ncua.py",
     "27_ingest_fed_h8.py",            # 15 keyless FRED series
     "27b_ingest_fed_h8_disagg.py",    # full H.8 (FRED_API_KEY)
-    "28_ingest_robin_panel.py",       # Failing Banks panel
-    "29_ingest_volcker_catalogs.py",  # identifier/BHC/sector catalogs
+    "28_ingest_fb_panel.py",       # Failing Banks panel
+    "29_ingest_bank_catalogs.py",  # identifier/BHC/sector catalogs
     "30_ingest_stress_scenarios.py",
     "31_build_sdi_feature_panel.py",
     "33_parse_cdr_unrealized.py",

@@ -25,10 +25,9 @@ confirmed against `https://data.freenic.org/release_manifest.json` (`version 1.1
 `file_count 67`) and the served directory listings (61 Parquet at the root, 6 under
 `reconstruction/`). v1.1.0 adds the reconstruction capability and its validation record; it does
 **not** convert the modern 1976–2026 reconstruction's pre-registered FAIL into a PASS. FreeNIC has
-no RobertDB layer. For dated release and quarterly-refresh events, see the
-[generated project timeline](../../<workspace>/Technical/History/views/PROJECT_TIMELINE_INDEX.md)
-and [workspace chronology](../../<workspace>/Technical/History/views/WORKSPACE_TIMELINE.md);
-the release manifest remains authoritative for served files.
+no RobertDB layer. For dated release and quarterly-refresh events, see
+`release-tools/release_v1.0.0/CHANGELOG.md`; the release manifest remains authoritative for
+served files.
 
 Code is MIT; the data compilation is CC-BY-4.0 (E-3 provisional — see [LICENSE](LICENSE) and
 `release-tools/release_v1.0.0/LICENSE`).
@@ -89,6 +88,23 @@ Large data artifacts (the warehouse DuckDB, the full Parquet release, the curate
 `freenic_slice.duckdb`, zips) are **not** committed — they are served from
 [data.freenic.org](https://data.freenic.org) and cataloged in `release_manifest.json`.
 
+## Setup
+
+Everything below runs from the folder you cloned.
+
+1. Install the dependencies: `pip install -r pipeline/requirements.txt` (the site has its own
+   `site/app/requirements.txt`).
+2. Create your settings file: copy `.env.example` to `.env`. Every variable is optional; the defaults
+   keep all inputs and outputs inside the checkout. Set `FREENIC_INPUTS`, `FREENIC_OUTPUTS` or
+   `DATA_ROOT` only to point at folders elsewhere.
+3. Download the data: the Parquet release is served from [data.freenic.org](https://data.freenic.org)
+   and listed in `release_manifest.json`; raw acquisition goes under `FREENIC_INPUTS`.
+4. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>`
+   for each item and exits 1 if a required one is missing.
+
+Paths: code resolves its roots from environment variables (see `paths.py` and `.env.example`).
+Precedence is command-line option, environment variable, `.env`, then a default inside the repository.
+
 ## Build the warehouse (pipeline)
 
 ```bash
@@ -119,7 +135,7 @@ uvicorn app.main:app --reload         # or: docker compose up
 FFIEC publishes each reporting quarter ~75 days after quarter-end. The refresh protocol
 (acquire → ingest → validate → dictionary → views/coverage → republish) is documented in
 [`pipeline/REFRESH.md`](pipeline/REFRESH.md); per-quarter progress is tracked in
-[`pipeline/REFRESH_STATE.json`](pipeline/REFRESH_STATE.json).
+`pipeline/REFRESH_STATE.json` (generated, not tracked).
 
 ## Reconstructing Luck / finhist from raw (v1.1.0)
 

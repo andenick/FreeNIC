@@ -26,7 +26,7 @@ is already configurable:
 
 ```python
 import freenic
-freenic.set_data_dir(r"<local-path>\parquet")   # or a local/mounted path
+freenic.set_data_dir(r"\\<host>\freenic\parquet")   # or a local/mounted path
 # or set once in the environment:  FREENIC_DATA_DIR=/mnt/freenic/parquet
 freenic.list_tables()
 ```

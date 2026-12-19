@@ -181,7 +181,7 @@ print(f"[write] rows: {len(panel):,}  rssd: {panel.rssd_id.nunique():,}  "
       f"years {int(panel.year.min())}-{int(panel.year.max())}")
 
 # WS1 (2026-05-31): persist as the CANONICAL freeNIC table `fdic_sdi_features`
-# (read-write connection; the Volcker parquet above is kept for CLV consumers).
+# (read-write connection; the legacy parquet above is kept for CLV consumers).
 from utils import log_ingestion  # noqa: E402
 _w = duckdb.connect(str(DB_PATH))
 _w.register("panel_df", panel)

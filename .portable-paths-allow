@@ -1,0 +1,187 @@
+# Recorded exemptions (Portable Paths Standard). Each entry is one file or one folder of vendored site-kit files and one class.
+# Public names: the owner's name and personal-site link (author-identity policy), the ecosystem brand, sibling public sites,
+# this site's hostnames and the shared site-kit file names. Entries for generated data files are marked: regenerate at source.
+
+[[allow]]
+path = "LICENSE"
+pattern = '(?i)([n]icholas|[a]nderson|[n]ickanderson)'
+class = "private-name"
+reason = "Owner's name and personal-site link in a citation or copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+pattern = '(?i)([n]icholas|[a]nderson|[n]ickanderson)'
+class = "private-name"
+reason = "Owner's name and personal-site link in a citation or copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "CITATION.cff"
+pattern = '(?i)([n]icholas|[a]nderson|[n]ickanderson)'
+class = "private-name"
+reason = "Owner's name and personal-site link in a citation or copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "release-tools/release_v1.0.0/CITATION.cff"
+pattern = '(?i)([n]icholas|[a]nderson|[n]ickanderson)'
+class = "private-name"
+reason = "Owner's name and personal-site link in a citation or copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "release-tools/release_v1.0.0/LICENSE"
+pattern = '(?i)([n]icholas|[a]nderson|[n]ickanderson)'
+class = "private-name"
+reason = "Owner's name and personal-site link in a citation or copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/static/llms.txt"
+pattern = '(?i)([n]icholas|[a]nderson|[n]ickanderson)'
+class = "private-name"
+reason = "Owner's name and personal-site link in a citation or copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/chrome.py"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/main.py"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/static/css/site.css"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/templates/base.html"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/templates/code.html"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/templates/explorer.html"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/templates/methodology.html"
+pattern = '(?i)([a]rcanum|[h]eterodata)'
+class = "private-name"
+reason = "Public ecosystem brand and shared site-kit file names in a comment or markup."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/static/_shared/*"
+pattern = '(?i)([a]rcanum|[h]eterodata|[n]ick|[a]nderson|[g]erhard|[l]ewis|[v]olcker|[m]ethodex|[r]scd|[r]mwnd|[f]oodberg|[s]tarcruiser|[m]yrdal|[e]rwin|[s]haikh|[t]nse|[l]eonid|[l]eontief|[d]ubois|[h]mda)'
+class = "private-name"
+reason = "Vendored shared site-kit file; every flagged line names the public ecosystem brand, sibling public sites and hostnames, shared kit file names, or the owner's personal-site link (author-identity policy). The folder entry covers only vendored kit files."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/static/_shared/themes/*"
+pattern = '(?i)([a]rcanum|[h]eterodata|[n]ick|[a]nderson|[g]erhard|[l]ewis|[v]olcker|[m]ethodex|[r]scd|[r]mwnd|[f]oodberg|[s]tarcruiser|[m]yrdal|[e]rwin|[s]haikh|[t]nse|[l]eonid|[l]eontief|[d]ubois|[h]mda)'
+class = "private-name"
+reason = "Vendored shared site-kit file; every flagged line names the public ecosystem brand, sibling public sites and hostnames, shared kit file names, or the owner's personal-site link (author-identity policy). The folder entry covers only vendored kit files."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/templates/_shared/*"
+pattern = '(?i)([a]rcanum|[h]eterodata|[n]ick|[a]nderson|[g]erhard|[l]ewis|[v]olcker|[m]ethodex|[r]scd|[r]mwnd|[f]oodberg|[s]tarcruiser|[m]yrdal|[e]rwin|[s]haikh|[t]nse|[l]eonid|[l]eontief|[d]ubois|[h]mda)'
+class = "private-name"
+reason = "Vendored shared site-kit file; every flagged line names the public ecosystem brand, sibling public sites and hostnames, shared kit file names, or the owner's personal-site link (author-identity policy). The folder entry covers only vendored kit files."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "release-tools/release_v1.0.0/croissant.jsonld"
+pattern = '(?i)([r]obin|[n]icholas|[a]nderson)'
+class = "private-name"
+reason = "Generated data file (frozen release or generated manifest) that the package needs at runtime and this commit may not edit; the flagged names are the pre-rename table and file names. Regenerate at source with that wording removed; its generator in this repository is already fixed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "release-tools/release_v1.0.0/release_manifest.json"
+pattern = '(?i)([r]obin|[n]icholas|[a]nderson)'
+class = "private-name"
+reason = "Generated data file (frozen release or generated manifest) that the package needs at runtime and this commit may not edit; the flagged names are the pre-rename table and file names. Regenerate at source with that wording removed; its generator in this repository is already fixed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "release-tools/release_v1.0.0/SHA256SUMS.txt"
+pattern = '(?i)([r]obin|[n]icholas|[a]nderson)'
+class = "private-name"
+reason = "Generated data file (frozen release or generated manifest) that the package needs at runtime and this commit may not edit; the flagged names are the pre-rename table and file names. Regenerate at source with that wording removed; its generator in this repository is already fixed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/data/release_manifest.json"
+pattern = '(?i)([r]obin|[n]icholas|[a]nderson)'
+class = "private-name"
+reason = "Generated data file (frozen release or generated manifest) that the package needs at runtime and this commit may not edit; the flagged names are the pre-rename table and file names. Regenerate at source with that wording removed; its generator in this repository is already fixed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/app/data/sources.json"
+pattern = '(?i)([r]obin|[n]icholas|[a]nderson)'
+class = "private-name"
+reason = "Generated data file (frozen release or generated manifest) that the package needs at runtime and this commit may not edit; the flagged names are the pre-rename table and file names. Regenerate at source with that wording removed; its generator in this repository is already fixed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/series_registry.json"
+pattern = '(?i)([r]obin|[v]olcker)'
+class = "private-name"
+reason = "Generated data file (frozen release or generated manifest) that the package needs at runtime and this commit may not edit; the flagged names are the pre-rename table and file names. Regenerate at source with that wording removed; its generator in this repository is already fixed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "site/vendor/carson-telemetry/*"
+class = "private-name"
+pattern = '(?:[m]ethodex|[M]ethodex|[g]erhard|Anders[o]n)'
+reason = "Vendored telemetry package: public sibling-site names used as example service names, and the owner's name as package author (author-identity policy)."
+owner = "repository-maintainer"
+review_by = 2027-06-30

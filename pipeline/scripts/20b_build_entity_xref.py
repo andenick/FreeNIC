@@ -18,14 +18,14 @@ public NIC/identity table:
   ∪ transformations.rssd_predecessor
   ∪ transformations.rssd_successor
   ∪ crsp_mapping.rssd_id
-  ∪ robin_crosswalk.rssd_id
-  ∪ robin_crosswalk.rssd_id_bhc
+  ∪ fb_crosswalk.rssd_id
+  ∪ fb_crosswalk.rssd_id_bhc
   ∪ bank_failures_enriched.rssd_id
   ∪ fdic_history (via cert->rssd crosswalk)
 
 NO SYNTHESIS: every rssd in entity_xref comes verbatim from one of the source
 tables above. No identities are invented; certs are mapped to rssds only via
-the OBSERVED cert<->rssd pairs in institutions / robin_crosswalk /
+the OBSERVED cert<->rssd pairs in institutions / fb_crosswalk /
 bank_failures_enriched (the `cert2rssd` crosswalk).
 
 A `source` provenance column records (pipe-delimited, sorted) which source
@@ -54,10 +54,10 @@ RSSD_SOURCES = [
      "SELECT DISTINCT rssd_successor AS r FROM transformations WHERE rssd_successor IS NOT NULL"),
     ("crsp_mapping",
      "SELECT DISTINCT rssd_id AS r FROM crsp_mapping WHERE rssd_id IS NOT NULL"),
-    ("robin_crosswalk",
-     "SELECT DISTINCT rssd_id AS r FROM robin_crosswalk WHERE rssd_id IS NOT NULL"),
-    ("robin_crosswalk_bhc",
-     "SELECT DISTINCT rssd_id_bhc AS r FROM robin_crosswalk WHERE rssd_id_bhc IS NOT NULL"),
+    ("fb_crosswalk",
+     "SELECT DISTINCT rssd_id AS r FROM fb_crosswalk WHERE rssd_id IS NOT NULL"),
+    ("fb_crosswalk_bhc",
+     "SELECT DISTINCT rssd_id_bhc AS r FROM fb_crosswalk WHERE rssd_id_bhc IS NOT NULL"),
     ("bank_failures_enriched",
      "SELECT DISTINCT rssd_id AS r FROM bank_failures_enriched WHERE rssd_id IS NOT NULL"),
     ("fdic_history",
@@ -71,7 +71,7 @@ CREATE OR REPLACE TEMP TABLE cert2rssd AS
 SELECT DISTINCT fdic_cert AS cert, rssd_id FROM institutions
     WHERE fdic_cert IS NOT NULL AND rssd_id IS NOT NULL
 UNION
-SELECT DISTINCT fdic_cert, rssd_id FROM robin_crosswalk
+SELECT DISTINCT fdic_cert, rssd_id FROM fb_crosswalk
     WHERE fdic_cert IS NOT NULL AND rssd_id IS NOT NULL
 UNION
 SELECT DISTINCT cert, rssd_id FROM bank_failures_enriched
@@ -172,7 +172,7 @@ def main():
     secs = elapsed()
     log_ingestion("20b", f"entity_xref built: {total:,} distinct rssd identities "
                          f"(union of institutions/transformations/crsp_mapping/"
-                         f"robin_crosswalk/bank_failures_enriched/fdic_history). {secs:.1f}s")
+                         f"fb_crosswalk/bank_failures_enriched/fdic_history). {secs:.1f}s")
     print(f"\nPhase 20b complete in {secs:.1f}s.")
 
 

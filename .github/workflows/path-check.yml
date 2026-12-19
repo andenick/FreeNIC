@@ -1,0 +1,14 @@
+# Path check for this repository (Portable Paths Standard, section 6).
+# Manual trigger only for now. Once the shared checker repository is published, switch `on:` to
+# `[push, pull_request]` and fill in the checker repository and the pinned commit SHA below;
+# a push trigger would fail today because the checker repository is not public yet.
+name: path-check
+on: workflow_dispatch
+jobs:
+  path-check:
+    uses: <owner>/<checker-repo>/.github/workflows/path-check.yml@<full-commit-sha>   # pin the full commit SHA
+    with:
+      visibility: public
+      history: true
+      checker_repository: <owner>/<checker-repo>
+      checker_ref: <full-commit-sha>

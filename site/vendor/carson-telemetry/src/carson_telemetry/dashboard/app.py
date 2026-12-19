@@ -1,4 +1,4 @@
-"""FastAPI + Jinja2 read-only dashboard (Carson Telemetry Standard §5).
+"""FastAPI + Jinja2 read-only dashboard (Telemetry Standard §5).
 
 SECURITY: this is an admin surface. It MUST bind to the Tailscale interface only
 (its tailnet IP, e.g. 100.x.y.z) — NEVER 0.0.0.0 and never a public address. The
@@ -32,7 +32,7 @@ def create_app(db_path: Optional[str] = None):
             "pip install 'carson-telemetry[fastapi]'"
         ) from exc
 
-    app = FastAPI(title="Carson Telemetry Dashboard", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Estate Telemetry Dashboard", docs_url=None, redoc_url=None)
     templates = Jinja2Templates(directory=str(_TEMPLATES_DIR))
 
     @app.get("/", response_class=HTMLResponse)

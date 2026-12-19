@@ -222,9 +222,9 @@ def build_filing_coverage(con):
         UNION ALL
 
         -- Failing Banks panel (wide-format, 156 columns as "variables")
-        SELECT 'robin', MAKE_DATE(year, 12, 31),
+        SELECT 'failing_banks', MAKE_DATE(year, 12, 31),
                COUNT(*), 156, COUNT(*)
-        FROM robin_panel
+        FROM fb_panel
         GROUP BY year
 
         UNION ALL
@@ -351,12 +351,12 @@ def build_entity_coverage(con):
 
         UNION ALL
 
-        -- Robin panel entities (only those with RSSD mapping via crosswalk)
-        SELECT rc.rssd_id, 'robin',
+        -- Failing Banks panel entities (only those with RSSD mapping via crosswalk)
+        SELECT rc.rssd_id, 'failing_banks',
                MIN(MAKE_DATE(rp.year, 12, 31)), MAX(MAKE_DATE(rp.year, 12, 31)),
                COUNT(DISTINCT rp.year)
-        FROM robin_panel rp
-        JOIN robin_crosswalk rc ON CAST(rp.bank_id AS BIGINT) = CAST(rc.bank_id_robin AS BIGINT)
+        FROM fb_panel rp
+        JOIN fb_crosswalk rc ON CAST(rp.bank_id AS BIGINT) = CAST(rc.bank_id_fb AS BIGINT)
         WHERE rc.rssd_id IS NOT NULL
         GROUP BY rc.rssd_id
 
@@ -545,28 +545,28 @@ def build_data_sources(con):
 
         UNION ALL
 
-        SELECT 'robin_panel', 'Inputs/failing_banks/FAILING_BANKS/', 'failing_banks_csv',
-            'Failing Banks annual panel (1863-2024)', '28_ingest_robin_panel.py'
+        SELECT 'fb_panel', 'Inputs/failing_banks/FAILING_BANKS/', 'failing_banks_csv',
+            'Failing Banks annual panel (1863-2024)', '28_ingest_fb_panel.py'
 
         UNION ALL
 
-        SELECT 'robin_deposits', 'Inputs/failing_banks/FAILING_BANKS/', 'failing_banks_csv',
-            'Failing Banks deposit dynamics (historical + modern)', '28_ingest_robin_panel.py'
+        SELECT 'fb_deposits', 'Inputs/failing_banks/FAILING_BANKS/', 'failing_banks_csv',
+            'Failing Banks deposit dynamics (historical + modern)', '28_ingest_fb_panel.py'
 
         UNION ALL
 
-        SELECT 'robin_crosswalk', 'Inputs/catalogs/bank_identifier_crosswalk.csv', 'csv',
-            'Failing Banks bank_id to RSSD/FDIC cert crosswalk', '29_ingest_volcker_catalogs.py'
+        SELECT 'fb_crosswalk', 'Inputs/catalogs/bank_identifier_crosswalk.csv', 'csv',
+            'Failing Banks bank_id to RSSD/FDIC cert crosswalk', '29_ingest_bank_catalogs.py'
 
         UNION ALL
 
         SELECT 'bhc_ownership', 'Inputs/catalogs/bhc_hierarchy.csv', 'csv',
-            'BHC parent-child ownership hierarchy', '29_ingest_volcker_catalogs.py'
+            'BHC parent-child ownership hierarchy', '29_ingest_bank_catalogs.py'
 
         UNION ALL
 
         SELECT 'sector_groupings', 'Inputs/catalogs/sec_filings_catalog.csv', 'csv',
-            'CIK to SIC to sector classifications', '29_ingest_volcker_catalogs.py'
+            'CIK to SIC to sector classifications', '29_ingest_bank_catalogs.py'
 
         UNION ALL
 

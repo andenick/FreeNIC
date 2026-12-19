@@ -101,10 +101,10 @@ TABLE_COMMENTS: dict[str, str] = {
         "an honest 1942-1958 gap. Built FROM RAW (occ_historical/luck_wide/sched_call). "
         "*_nominal columns are WHOLE USD DOLLARS (NOT thousands -- do NOT divide by 1000); "
         "*_real columns are CPI-deflated to base 1990=100. THIS is the friendly path for "
-        "'total assets for a bank over time'. Use instead of robin_panel for dollar levels."
+        "'total assets for a bank over time'. Use instead of fb_panel for dollar levels."
     ),
-    "robin_panel": (
-        "GUARDED VIEW over robin_panel_base (CLV 'Failing Banks' verbatim import, annual "
+    "fb_panel": (
+        "GUARDED VIEW over fb_panel_base (CLV 'Failing Banks' verbatim import, annual "
         "1863-2024). Its RATIOS (leverage, deposit/asset, etc.) are clean and usable; the four "
         "UNCALIBRATED CPI-deflated dollar columns are exposed only as *_uncalibrated_real "
         "(the bare names assets/deposits/loans/equity are removed so a dollar-level SELECT "
@@ -173,8 +173,8 @@ COLUMN_COMMENTS: list[tuple[str, str, str]] = [
     ("clean_bank_panel", "unit_basis", "Unit basis tag for the *_nominal columns; constant 'nominal_usd' (whole dollars)."),
     ("clean_bank_panel", "rssd_id", "RSSD id (MODERN rows only; NULL for HIST). Join institutions/id_crosswalk."),
     ("clean_bank_panel", "bank_id", "OCC charter id (HIST rows only; NULL for MODERN)."),
-    # ---- robin_panel footgun: the bare dollar columns are removed by the scripts/48 guard;
-    #      the *_uncalibrated_real columns are commented there (COMMENT ON COLUMN robin_panel.*).
+    # ---- fb_panel footgun: the bare dollar columns are removed by the scripts/48 guard;
+    #      the *_uncalibrated_real columns are commented there (COMMENT ON COLUMN fb_panel.*).
     # ---- fdic_sdi_features ----
     ("fdic_sdi_features", "assets", "USD THOUSANDS (total assets; derived from fdic_financials)."),
 ]
@@ -240,18 +240,18 @@ MANIFEST_CURATED: dict[str, dict] = {
         purpose="CANONICAL per-bank dollar-LEVEL panel (from-raw, nominal + CPI-real).",
         grain="(entity, year) -- one row per bank-year", units="*_nominal = whole USD; *_real = whole USD, base 1990=100",
         code_column="(wide; no code column)", canonical_or_derived="canonical (derived from raw)",
-        use_instead="THIS is the friendly path for dollar levels. Use over robin_panel."),
-    "robin_panel": dict(
-        purpose="GUARDED VIEW over robin_panel_base (CLV 'Failing Banks' import). Ratios clean; "
+        use_instead="THIS is the friendly path for dollar levels. Use over fb_panel."),
+    "fb_panel": dict(
+        purpose="GUARDED VIEW over fb_panel_base (CLV 'Failing Banks' import). Ratios clean; "
                 "dollar cols exposed only as *_uncalibrated_real (bare names removed).",
         grain="(bank, year)", units="ratios clean; *_uncalibrated_real are NOT dollar levels",
         code_column="(wide; no code column)", canonical_or_derived="view (guarded; scripts/48)",
-        use_instead="clean_bank_panel for dollar LEVELS; robin_panel ratios are usable"),
-    "robin_panel_base": dict(
-        purpose="Base table behind the guarded robin_panel view (CLV 'Failing Banks' verbatim import).",
+        use_instead="clean_bank_panel for dollar LEVELS; fb_panel ratios are usable"),
+    "fb_panel_base": dict(
+        purpose="Base table behind the guarded fb_panel view (CLV 'Failing Banks' verbatim import).",
         grain="(bank, year)", units="ratios clean; raw assets/deposits/loans/equity UNCALIBRATED",
         code_column="(wide; no code column)", canonical_or_derived="canonical (raw import)",
-        use_instead="query via the robin_panel view; clean_bank_panel for dollar LEVELS"),
+        use_instead="query via the fb_panel view; clean_bank_panel for dollar LEVELS"),
     "occ_1867_1904": dict(
         purpose="Typed view: occ_historical WHERE source='occ_historical' (OCC TSV, 1867-1904).",
         grain="bank_id x report_date x variable_id", units="USD whole dollars (NOT thousands)",

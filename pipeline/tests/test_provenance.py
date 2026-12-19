@@ -72,10 +72,10 @@ def test_tiers_are_valid():
 
 
 # physical-table -> provenance-csv key, where the two legitimately differ
-# robin_panel_base is the W4-guard rename of robin_panel; PROVENANCE.csv stays keyed
-# on the public name robin_panel (the guarded view consumers see).
+# fb_panel_base is the W4-guard rename of fb_panel; PROVENANCE.csv stays keyed
+# on the public name fb_panel (the guarded view consumers see).
 _PROV_ALIASES = {"occ_historical_clv": "occ_historical",
-                 "robin_panel_base": "robin_panel"}
+                 "fb_panel_base": "fb_panel"}
 
 
 def test_every_base_table_has_provenance(db):

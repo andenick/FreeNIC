@@ -1,4 +1,4 @@
-"""FastMCP instrumentation (Carson Telemetry Standard §4).
+"""FastMCP instrumentation (Telemetry Standard §4).
 
 ``instrument_mcp(mcp, service=...)`` wraps a FastMCP instance so every tool
 call emits ``surface="mcp"``, ``endpoint=<tool name>``, with status + latency.

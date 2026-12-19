@@ -24,7 +24,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Res
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from carson_telemetry import telemetry  # Carson Telemetry Standard §4 (Layer-3 usage events)
+from carson_telemetry import telemetry  # Telemetry Standard §4 (Layer-3 usage events)
 
 from app import chrome  # Arcanum Site Kit (ASK) v1 — shared-chrome context processor
 from app import downloads  # Wave-3 /data + /code download catalog (real slice tables)
@@ -55,7 +55,7 @@ def _asset_ver(static_dir) -> str:
 
 
 app = FastAPI(title="FreeNIC - open banking data explorer")
-# Carson telemetry (TELEMETRY_STANDARD.md §4) — Layer-3 usage events: one
+# First-party telemetry (TELEMETRY_STANDARD.md §4) — Layer-3 usage events: one
 # usage_events row per request into the shared SQLite DB at $CARSON_TELEMETRY_DB.
 # Mirrors leontief's wiring (carson-telemetry is vendored under deploy/freenic/vendor).
 app.add_middleware(telemetry.ASGIMiddleware, service="freenic")
@@ -223,7 +223,7 @@ def institutions(request: Request) -> HTMLResponse:
 def failures(request: Request) -> HTMLResponse:
     """Bank-failure explorer over the real bank_failures slice: failures-per-year
     timeline (the 1863–2026 framing tie-in), era/state/resolution filters, a table
-    view with CSV download, and honest FDIC/Robin provenance."""
+    view with CSV download, and honest FDIC/Failing Banks provenance."""
     stats = _rows(
         "SELECT COUNT(*) AS n, MIN(failure_year) AS lo, MAX(failure_year) AS hi "
         "FROM bank_failures"
@@ -1034,11 +1034,11 @@ def api_failures(
 @app.post("/__track")
 async def track_beacon(request: Request) -> Response:
     """First-party beacon sink for ark-track.js / ark-triad.js (TELEMETRY_STANDARD
-    §4). The Carson telemetry ASGI middleware already records the request itself
+    §4). The telemetry ASGI middleware already records the request itself
     (service=freenic, path=/__track) into $CARSON_TELEMETRY_DB; this route just
     drains and acknowledges the beacon so it lands as a clean 204 instead of the
     404 the triad beacons previously hit (there was no /__track route). Same-origin
-    sink mirrors deploy/shaikh (sibling FastAPI site) — no cookies, no PII, body is
+    sink mirrors a sibling FastAPI site — no cookies, no PII, body is
     advisory only. See DATA_SERVING.md 'Telemetry' + TELEMETRY_STANDARD note."""
     try:
         await request.body()  # drain; content is advisory only

@@ -144,7 +144,7 @@ def main():
     key = fred_key()
     global _API_KEY
     _API_KEY = key  # enable fetch_obs's API-host fallback for throttled graph fetches
-    print("  FRED key loaded from Robin (not shown)")
+    print("  FRED key loaded (not shown)")
     series = enumerate_series(key)
     print(f"  H.8 release series: {len(series):,}")
 

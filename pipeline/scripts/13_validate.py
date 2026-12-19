@@ -429,7 +429,7 @@ def check_clean_bank_panel(con):
     """Validate the canonical clean_bank_panel: row floor, year span, the headline UNIT GATE
     (JPM 2008 ~$1.75T / SVB ~$209B / occ-1929 ~$1.8B), and the 1942-1958 honest-gap.
 
-    This is the from-raw clean panel that FIXES robin_panel's uncalibrated absolute-$ columns
+    This is the from-raw clean panel that FIXES fb_panel's uncalibrated absolute-$ columns
     (built by 45_build_clean_bank_panel.py). The unit gate is the load-bearing check: a units
     regression (e.g. a missing x1000 or a BHC-aggregate leaking in) trips it and FAILs.
     """
@@ -639,8 +639,8 @@ def summary_statistics(con):
         'filing_metadata', 'bank_failures', 'fdic_financials', 'fdic_sod',
         'dfast_results', 'pillar3_disclosures',
         'fdic_history', 'fred_series', 'variable_crosswalk',
-        'robin_panel', 'robin_deposits_historical', 'robin_deposits_modern',
-        'robin_crosswalk', 'bhc_ownership', 'sector_groupings',
+        'fb_panel', 'fb_deposits_historical', 'fb_deposits_modern',
+        'fb_crosswalk', 'bhc_ownership', 'sector_groupings',
         'stress_scenarios_domestic', 'stress_scenarios_international',
         'fdic_sdi_features', 'clean_bank_panel', 'cdr_unrealized_losses', 'entity_xref',
         # C3 new sources (2026-06)

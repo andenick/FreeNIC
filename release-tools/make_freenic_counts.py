@@ -24,7 +24,7 @@ DATA_SERVING.md, the catalog, or a triad sublabel again (the FN-3 lesson):
 Run on the build host (needs the Outputs export dir + duckdb):
     python make_freenic_counts.py [--outputs <dir>] [--dry-run]
 
-FND-2 (ported from the Carson deploy-tree copy, 2026-07-29 / item N3.2b)
+FND-2 (ported from the deploy-tree copy, 2026-07-29 / item N3.2b)
 -----------------------------------------------------------------------
 The FROZEN release manifest is the ARBITER of served bytes, not the warehouse
 export dir. The warehouse keeps moving after a release is cut -- e.g.

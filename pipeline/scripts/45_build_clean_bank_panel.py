@@ -3,10 +3,10 @@
 THE UNIT-CAVEAT FIX, PROMOTED INTO FREENIC AS A FIRST-CLASS DERIVED TABLE.
 
 finhist.com is the PRIMARY historical source; this clean panel built FROM RAW is the
-PRIMARY combined historical+modern per-bank level panel. The CLV `robin_panel` is a
+PRIMARY combined historical+modern per-bank level panel. The CLV `fb_panel` is a
 derived ADD-ON, never the base -- its absolute-$ columns are CPI-deflated AND uncalibrated
-(see DATA_DICTIONARY.md `robin_panel` caveat). Consumers who need DOLLAR LEVELS use THIS
-table; `robin_panel`'s clean ratios remain usable as an add-on.
+(see DATA_DICTIONARY.md `fb_panel` caveat). Consumers who need DOLLAR LEVELS use THIS
+table; `fb_panel`'s clean ratios remain usable as an add-on.
 
 WHAT THIS BUILDS
   Outputs/clean_bank_panel.parquet  (canonical freeNIC Outputs parquet, byte-stable)
@@ -72,7 +72,7 @@ _CLV_WS = Path(os.environ.get("CLV_RECONSTRUCTION_DIR", "clv_reconstruction"))
 QF = _CLV_WS / "inputs" / "finhist" / "quality_flags.parquet"
 DPR = _CLV_WS / "provenance" / "clv_panel_v2.DPR.md"
 
-CPI_BASE_YEAR = 1990  # robin_panel.cpi base: cpi(1990) == 100.0 (verified)
+CPI_BASE_YEAR = 1990  # fb_panel.cpi base: cpi(1990) == 100.0 (verified)
 
 # finhist source pin (from the reconstruction SOURCES.csv; finhist Stata package v2.10.0).
 FINHIST_PIN = {
@@ -105,17 +105,17 @@ def connect_ro():
 
 
 def build_cpi(con):
-    """Annual CPI deflator (base 1990=100). Primary = robin_panel.cpi (1870-2020); tails
-    (1863-1869, 2021-2024) = robin_panel.cpi_gfd RESCALED onto the cpi base via the mean
-    overlap ratio. DETERMINISM: the per-year AVG over robin_panel is computed threads=1 so
+    """Annual CPI deflator (base 1990=100). Primary = fb_panel.cpi (1870-2020); tails
+    (1863-1869, 2021-2024) = fb_panel.cpi_gfd RESCALED onto the cpi base via the mean
+    overlap ratio. DETERMINISM: the per-year AVG over fb_panel is computed threads=1 so
     the float reduction order is fixed, then ROUND(cpi,12). Threads restored to 4 after."""
     con.execute("PRAGMA threads=1")
     con.execute("""
     CREATE TEMP TABLE cpi_primary AS
-      SELECT year, AVG(cpi) AS cpi FROM robin_panel
+      SELECT year, AVG(cpi) AS cpi FROM fb_panel
       WHERE cpi IS NOT NULL GROUP BY year ORDER BY year;
     CREATE TEMP TABLE cpi_gfd AS
-      SELECT year, AVG(cpi_gfd) AS cpi_gfd FROM robin_panel
+      SELECT year, AVG(cpi_gfd) AS cpi_gfd FROM fb_panel
       WHERE cpi_gfd IS NOT NULL GROUP BY year ORDER BY year;
     """)
     scale = round(con.execute("""
@@ -130,7 +130,7 @@ def build_cpi(con):
     )
     SELECT y.year,
            ROUND(COALESCE(p.cpi, g.cpi_gfd * {scale}), 12)            AS cpi,
-           CASE WHEN p.cpi IS NOT NULL THEN 'robin_panel.cpi'
+           CASE WHEN p.cpi IS NOT NULL THEN 'fb_panel.cpi'
                 WHEN g.cpi_gfd IS NOT NULL THEN 'cpi_gfd_rescaled'
                 ELSE NULL END                                          AS cpi_source
     FROM allyears y
@@ -538,11 +538,11 @@ def write_provenance_sidecar(out_path, gates, scale, qf_present, n_rows):
     prov = {
         "table": "clean_bank_panel",
         "description": ("CANONICAL clean from-raw bank panel (nominal+real $ levels). "
-                        "finhist-primary; robin_panel is a derived ADD-ON not the base. "
-                        "THE fix for robin_panel's uncalibrated absolute-$ columns."),
+                        "finhist-primary; fb_panel is a derived ADD-ON not the base. "
+                        "THE fix for fb_panel's uncalibrated absolute-$ columns."),
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "build_script": "Technical/freenic_ingestion/scripts/45_build_clean_bank_panel.py",
-        "reuse_of": ("<workspace>/Bev Testing/Technical/clv_reconstruction/code/r2_build_clv_panel.py "
+        "reuse_of": ("internal CLV reconstruction script r2_build_clv_panel.py "
                      "(canonical clv_panel_v2 sha256 d0fb7c8d...)"),
         "rows": n_rows,
         "year_span": gates["span"],
@@ -562,7 +562,7 @@ def write_provenance_sidecar(out_path, gates, scale, qf_present, n_rows):
         "determinism": ("CPI AVG threads=1 + ROUND(cpi,12); ORDER BY on COPY + stable sort; "
                         "no RNG -> byte-stable across rebuilds"),
         "non_negotiables": ("read-only build conn; no synthetic 1942-1958; NOT CAPTURED never "
-                            "zero-filled; robin_panel left intact (reframed in docs as add-on)"),
+                            "zero-filled; fb_panel left intact (reframed in docs as add-on)"),
     }
     PROV_OUT.write_text(json.dumps(prov, indent=2), encoding="utf-8")
     print(f"[write] provenance sidecar {PROV_OUT}")

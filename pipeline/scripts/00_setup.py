@@ -420,13 +420,13 @@ def main():
         )
     """)
 
-    # --- Robin / Volcker Layer (Session 8) ---
+    # --- Failing Banks / bank-catalog layer (Session 8) ---
     # Note: These tables are created via CREATE TABLE AS SELECT in scripts 28-30.
     # Schemas documented here for reference only.
-    # robin_panel: 2.87M bank-year observations (1863-2024, 156 vars)
-    # robin_deposits_historical: 2,961 pre-FDIC deposit dynamics
-    # robin_deposits_modern: 547 modern deposit dynamics with bank run indicator
-    # robin_crosswalk: 14,286 Robin↔RSSD↔FDIC cert mappings
+    # fb_panel: 2.87M bank-year observations (1863-2024, 156 vars)
+    # fb_deposits_historical: 2,961 pre-FDIC deposit dynamics
+    # fb_deposits_modern: 547 modern deposit dynamics with bank run indicator
+    # fb_crosswalk: 14,286 Failing Banks↔RSSD↔FDIC cert mappings
     # bhc_ownership: 36,668 BHC parent-child relationships with ownership %
     # sector_groupings: 16,548 CIK→SIC→sector classifications
     # stress_scenarios_domestic: 226 Fed domestic scenario rows

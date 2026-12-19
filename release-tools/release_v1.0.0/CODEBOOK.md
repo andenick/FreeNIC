@@ -52,10 +52,10 @@ Descriptions come from warehouse column comments (COMMENT ON COLUMN) plus the FF
 | pillar3_disclosures | codebook/pillar3_disclosures.csv | 8,653 | 9 | 0 | period_end: 2024-03-31 .. 2025-09-30 |  |
 | relationships | codebook/relationships.csv | 286,223 | 10 | 0 |  |  |
 | reporting_forms | codebook/reporting_forms.csv | 180 | 3 | 0 |  |  |
-| robin_crosswalk | codebook/robin_crosswalk.csv | 14,286 | 19 | 0 |  |  |
-| robin_deposits_historical | codebook/robin_deposits_historical.csv | 2,961 | 79 | 12 | call_date: 1864-11-25 .. 1935-12-31 |  |
-| robin_deposits_modern | codebook/robin_deposits_modern.csv | 547 | 48 | 12 | call_date: 1993-04-01 .. 2023-04-01 |  |
-| robin_panel_base | codebook/robin_panel_base.csv | 2,867,936 | 157 | 18 | call_date: 1863-11-28 .. 2024-10-01 | Base table behind the guarded robin_panel view (CLV 'Failing Banks' verbatim import). |
+| fb_crosswalk | codebook/fb_crosswalk.csv | 14,286 | 19 | 0 |  |  |
+| fb_deposits_historical | codebook/fb_deposits_historical.csv | 2,961 | 79 | 12 | call_date: 1864-11-25 .. 1935-12-31 |  |
+| fb_deposits_modern | codebook/fb_deposits_modern.csv | 547 | 48 | 12 | call_date: 1993-04-01 .. 2023-04-01 |  |
+| fb_panel_base | codebook/fb_panel_base.csv | 2,867,936 | 157 | 18 | call_date: 1863-11-28 .. 2024-10-01 | Base table behind the guarded fb_panel view (CLV 'Failing Banks' verbatim import). |
 | sec_cik_crosswalk | codebook/sec_cik_crosswalk.csv | 371 | 7 | 0 |  |  |
 | sector_groupings | codebook/sector_groupings.csv | 16,548 | 5 | 0 |  |  |
 | stress_scenarios | codebook/stress_scenarios.csv | 200 | 20 | 0 |  |  |

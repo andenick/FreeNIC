@@ -8,7 +8,7 @@
    Usage (any stack):
      <script>
        window.ARK_CONFIG = {
-         site_key: "volcker",                  // must match an ecosystem.json site.key
+         site_key: "freenic",                  // must match an ecosystem.json site.key
          accent:   "#b8860b",                  // optional; theme CSS usually sets this
          accent_soft: "#3a2e10",               // optional
          nav: [                                 // per-site nav (blueprint vocabulary)
@@ -225,7 +225,7 @@
     "substitute for the original source. For authoritative figures, defer to the named " +
     "original source for each dataset.";
 
-  /* ---- leaked-comment scrub (defense in depth, F-9B-02 / FD-21) ----------
+  /* ---- leaked-comment scrub (defense in depth) ----------------------------
      An internal KB source marker (`<!-- kb: chNN, <section> -->`) can leak into
      rendered prose as VISIBLE text when a markdown/explainer renderer emits it
      escaped instead of stripping it. The export-side scrubber is the primary

@@ -51,10 +51,10 @@ ROW_SOURCE = {
     "hmda_summary": "cfpb_hmda",
     # NCUA (26)
     "ncua_cu_directory": "ncua",
-    # Robin / Failing Banks DB (28)
-    "robin_panel": "robin_failing_banks",
-    "robin_deposits_historical": "robin_failing_banks",
-    "robin_deposits_modern": "robin_failing_banks",
+    # Failing Banks DB (28)
+    "fb_panel": "fb_failing_banks",
+    "fb_deposits_historical": "fb_failing_banks",
+    "fb_deposits_modern": "fb_failing_banks",
 }
 
 # Tables where the plain `source` column name is already taken by a NON-provenance
@@ -71,7 +71,7 @@ EXEMPTIONS = [
     ("reporting_forms", "Derived lookup taxonomy extracted from mdrm (Fed MDRM); single source, constant column adds no value.", "Fed MDRM (derived)"),
     ("sector_groupings", "FreeNIC-derived reference crosswalk (CIK->SIC->sector); derived, single logical source.", "FreeNIC derived"),
     ("id_crosswalk", "FreeNIC-derived keystone identity join; multi-input derived, per-field origin flags carried inline (lei_source etc.).", "FreeNIC derived (multi-input)"),
-    ("robin_crosswalk", "FreeNIC-derived Robin<->RSSD<->cert crosswalk; derived, single logical source.", "FreeNIC derived"),
+    ("fb_crosswalk", "FreeNIC-derived Failing Banks<->RSSD<->cert crosswalk; derived, single logical source.", "FreeNIC derived"),
     ("bhc_ownership", "FreeNIC-derived reference (NIC structure + ownership); derived, single logical source.", "FreeNIC derived"),
     ("sec_cik_crosswalk", "Single-source reference (SEC EDGAR data.sec.gov); small crosswalk, constant column adds no value.", "SEC EDGAR"),
     ("clean_bank_panel", "FreeNIC-derived FROM RAW (occ_historical_clv + luck_wide + sched_call); multi-source derived, per-field DPR in clv_panel_v2.DPR.md.", "FreeNIC derived (multi-source)"),

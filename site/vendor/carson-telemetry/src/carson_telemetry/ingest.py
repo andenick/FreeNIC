@@ -1,4 +1,4 @@
-"""Local ingest sidecar (Carson Telemetry Standard §4).
+"""Local ingest sidecar (Telemetry Standard §4).
 
 Two intake paths for non-Python (or out-of-process) services, both writing to
 the same SQLite DB so the event contract stays uniform:

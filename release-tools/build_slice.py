@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build_slice.py — export a small REAL curated slice of the FreeNIC dataset.
 
-Reads the large source parquet exports in <workspace>/freenic/Outputs/parquet and writes a
+Reads the large source parquet exports in <OUTPUT_ROOT>/parquet and writes a
 compact DuckDB (target < ~100 MB) holding a handful of real tables plus a few precomputed
 aggregate tables for the draft freenic.org explorer. NO full DB / multi-GB parquet is shipped.
 
@@ -38,7 +38,7 @@ def main() -> None:
         OUT.unlink()
     con = duckdb.connect(str(OUT))
 
-    # ---- 1. bank_failures: full real table (4,115 rows, FDIC + Robin, 1934-2025) ----
+    # ---- 1. bank_failures: full real table (4,115 rows, FDIC + Failing Banks, 1934-2025) ----
     con.execute(f"CREATE TABLE bank_failures AS SELECT * FROM {src('bank_failures')}")
 
     # ---- 2. fred_series: full real Fed banking macro series (~130k rows, small) ----
@@ -109,7 +109,7 @@ def main() -> None:
     # Real derived aggregate panel (year x metric: num_banks / total_assets /
     # total_deposits / total_loans), with a `definition` toggle, `source_series`
     # provenance, and `junction_flag` markers at the regime joins (1896/1914/1934).
-    # 810 rows, 1863-2026. Source: <workspace>/freenic/Outputs (long sequence build).
+    # 810 rows, 1863-2026. Source: <OUTPUT_ROOT> (long sequence build).
     lba = (OUTPUTS_ROOT / "long_bank_aggregates_1863_2026.parquet").as_posix()
     con.execute(
         f"CREATE TABLE long_bank_aggregates_1863_2026 AS "

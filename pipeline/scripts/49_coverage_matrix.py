@@ -86,11 +86,11 @@ FAMILY = {
     "entity_xref": "NIC identity & attributes",
     # OCC historical national-bank balance sheets
     "occ_historical": "OCC historical (1863-1941)",
-    # Robin / Failing Banks derived panels
-    "robin_panel_base": "Robin / Failing Banks (derived)",
-    "robin_deposits_historical": "Robin / Failing Banks (derived)",
-    "robin_deposits_modern": "Robin / Failing Banks (derived)",
-    "robin_crosswalk": "Robin / Failing Banks (derived)",
+    # Failing Banks derived panels
+    "fb_panel_base": "Failing Banks (derived)",
+    "fb_deposits_historical": "Failing Banks (derived)",
+    "fb_deposits_modern": "Failing Banks (derived)",
+    "fb_crosswalk": "Failing Banks (derived)",
     # Clean from-raw canonical bank panel (163-yr $ levels)
     "clean_bank_panel": "Clean bank panel (163-yr $ levels)",
     # FRED / H.8 macro-banking context
@@ -153,11 +153,11 @@ NOTES = {
     "OCC historical (1863-1941)":
         "National-bank balance sheets 1863-1941 (two stacked vintages: OCC 1867-1904 + finhist/CLV 1863-1941; "
         "filter by source - see COVERAGE_GAPS C3). Quarterly 1942-1958 gap = physical archives only.",
-    "Robin / Failing Banks (derived)":
+    "Failing Banks (derived)":
         "Correia-Luck-Verner Failing Banks annual panel 1863-2024 + pre/post deposit-dynamics panels. "
-        "robin_panel absolute-$ columns are uncalibrated (guarded view) - use clean_bank_panel for $ levels.",
+        "fb_panel absolute-$ columns are uncalibrated (guarded view) - use clean_bank_panel for $ levels.",
     "Clean bank panel (163-yr $ levels)":
-        "CANONICAL from-raw nominal+real $ bank panel 1863-2026 (finhist-primary); the fix for robin_panel's "
+        "CANONICAL from-raw nominal+real $ bank panel 1863-2026 (finhist-primary); the fix for fb_panel's "
         "uncalibrated columns.",
     "FRED / H.8 (macro context)":
         "FRED H.8 + macro/banking series to warehouse MAX(period_end) 2026-05-29 (monthly). CURRENT.",

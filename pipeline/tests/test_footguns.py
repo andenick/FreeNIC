@@ -3,14 +3,14 @@
 Asserts the two documented footguns are neutralized by
 ``scripts/48_footgun_guards.py`` and stay neutralized:
 
-  robin_panel dollar-column guard
-    (a) a bare ``SELECT assets FROM robin_panel`` RAISES (the uncalibrated dollar
+  fb_panel dollar-column guard
+    (a) a bare ``SELECT assets FROM fb_panel`` RAISES (the uncalibrated dollar
         names assets/deposits/loans/equity no longer resolve on the public view),
     (b) the explicit ``assets_uncalibrated_real`` column exists AND is commented
         (likewise the other three renamed columns),
     (c) the clean ratio columns (leverage, deposit_ratio, nim, ...) still resolve,
-        and robin_panel_base preserves the bare dollar columns + the W2 ``source`` col,
-    (+) dependents robin_panel_enriched / failure_timeline still query.
+        and fb_panel_base preserves the bare dollar columns + the W2 ``source`` col,
+    (+) dependents fb_panel_enriched / failure_timeline still query.
 
   occ_historical two-vintage guard
     (d) the two typed views occ_1867_1904 / occ_clv_1863_1941 exist, are DISJOINT,
@@ -38,23 +38,23 @@ CLEAN_RATIO_COLS = ["leverage", "deposit_ratio", "nim", "liquid_ratio", "loan_ra
 @pytest.mark.parametrize("col", UNCALIBRATED_BARE)
 def test_bare_uncalibrated_name_raises(db, col):
     with pytest.raises(Exception):
-        db.execute(f"SELECT {col} FROM robin_panel LIMIT 1").fetchone()
+        db.execute(f"SELECT {col} FROM fb_panel LIMIT 1").fetchone()
 
 
-def test_robin_panel_is_a_view(db):
+def test_fb_panel_is_a_view(db):
     t = db.execute(
         "SELECT table_type FROM information_schema.tables "
-        "WHERE table_schema='main' AND table_name='robin_panel'"
+        "WHERE table_schema='main' AND table_name='fb_panel'"
     ).fetchone()
-    assert t is not None and t[0] == "VIEW", "robin_panel must be the guarded VIEW"
+    assert t is not None and t[0] == "VIEW", "fb_panel must be the guarded VIEW"
 
 
-def test_robin_panel_base_is_a_base_table(db):
+def test_fb_panel_base_is_a_base_table(db):
     t = db.execute(
         "SELECT table_type FROM information_schema.tables "
-        "WHERE table_schema='main' AND table_name='robin_panel_base'"
+        "WHERE table_schema='main' AND table_name='fb_panel_base'"
     ).fetchone()
-    assert t is not None and t[0] == "BASE TABLE", "robin_panel_base must be the base table"
+    assert t is not None and t[0] == "BASE TABLE", "fb_panel_base must be the base table"
 
 
 # ----- (b) renamed uncalibrated columns exist + are commented ---------------
@@ -63,18 +63,18 @@ def test_robin_panel_base_is_a_base_table(db):
 def test_renamed_uncalibrated_column_exists(db, col):
     n = db.execute(
         "SELECT count(*) FROM information_schema.columns "
-        "WHERE table_schema='main' AND table_name='robin_panel' AND column_name=?",
+        "WHERE table_schema='main' AND table_name='fb_panel' AND column_name=?",
         [col],
     ).fetchone()[0]
-    assert n == 1, f"{col} must exist on robin_panel"
+    assert n == 1, f"{col} must exist on fb_panel"
     # and be queryable
-    db.execute(f"SELECT {col} FROM robin_panel LIMIT 1").fetchone()
+    db.execute(f"SELECT {col} FROM fb_panel LIMIT 1").fetchone()
 
 
 @pytest.mark.parametrize("col", UNCALIBRATED_RENAMED)
 def test_renamed_uncalibrated_column_commented(db, col):
     c = db.execute(
-        "SELECT comment FROM duckdb_columns() WHERE table_name='robin_panel' AND column_name=?",
+        "SELECT comment FROM duckdb_columns() WHERE table_name='fb_panel' AND column_name=?",
         [col],
     ).fetchone()
     assert c is not None and c[0] not in (None, ""), f"{col} missing redirect comment"
@@ -85,18 +85,18 @@ def test_renamed_uncalibrated_column_commented(db, col):
     )
 
 
-def test_robin_panel_view_commented(db):
+def test_fb_panel_view_commented(db):
     c = db.execute(
-        "SELECT comment FROM duckdb_views() WHERE view_name='robin_panel'"
+        "SELECT comment FROM duckdb_views() WHERE view_name='fb_panel'"
     ).fetchone()
-    assert c is not None and c[0] not in (None, ""), "robin_panel view missing comment"
+    assert c is not None and c[0] not in (None, ""), "fb_panel view missing comment"
 
 
 # ----- (c) clean ratio columns still resolve; base preserves dollars+source -
 
 @pytest.mark.parametrize("col", CLEAN_RATIO_COLS)
 def test_clean_ratio_column_still_resolves(db, col):
-    db.execute(f"SELECT {col} FROM robin_panel LIMIT 1").fetchone()
+    db.execute(f"SELECT {col} FROM fb_panel LIMIT 1").fetchone()
 
 
 def test_base_table_preserves_bare_dollar_columns(db):
@@ -104,16 +104,16 @@ def test_base_table_preserves_bare_dollar_columns(db):
         r[0]
         for r in db.execute(
             "SELECT column_name FROM information_schema.columns "
-            "WHERE table_schema='main' AND table_name='robin_panel_base'"
+            "WHERE table_schema='main' AND table_name='fb_panel_base'"
         ).fetchall()
     }
     for c in UNCALIBRATED_BARE:
-        assert c in cols, f"robin_panel_base must still carry the raw {c} column"
-    assert "source" in cols, "robin_panel_base must preserve the W2 `source` column"
+        assert c in cols, f"fb_panel_base must still carry the raw {c} column"
+    assert "source" in cols, "fb_panel_base must preserve the W2 `source` column"
 
 
 def test_dependents_still_queryable(db):
-    for v in ("robin_panel_enriched", "failure_timeline"):
+    for v in ("fb_panel_enriched", "failure_timeline"):
         r = db.execute(f"SELECT count(*) FROM {v}").fetchone()[0]
         assert r > 0, f"dependent view {v} returned no rows after repointing"
 

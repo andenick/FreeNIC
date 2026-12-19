@@ -84,19 +84,19 @@ def test_fred_series_count(db):
     assert series >= 10, f"FRED distinct series {series} < 10"
 
 
-def test_robin_panel_count(db):
-    count = db.execute("SELECT COUNT(*) FROM robin_panel").fetchone()[0]
-    assert count >= 2800000, f"Robin panel {count} < 2,800,000"
-    banks = db.execute("SELECT COUNT(DISTINCT bank_id) FROM robin_panel").fetchone()[0]
-    assert banks >= 39000, f"Robin distinct banks {banks} < 39,000"
-    years = db.execute("SELECT MIN(year), MAX(year) FROM robin_panel").fetchone()
-    assert years[0] <= 1870, f"Robin min year {years[0]} > 1870"
-    assert years[1] >= 2020, f"Robin max year {years[1]} < 2020"
+def test_fb_panel_count(db):
+    count = db.execute("SELECT COUNT(*) FROM fb_panel").fetchone()[0]
+    assert count >= 2800000, f"Failing Banks panel {count} < 2,800,000"
+    banks = db.execute("SELECT COUNT(DISTINCT bank_id) FROM fb_panel").fetchone()[0]
+    assert banks >= 39000, f"Failing Banks distinct banks {banks} < 39,000"
+    years = db.execute("SELECT MIN(year), MAX(year) FROM fb_panel").fetchone()
+    assert years[0] <= 1870, f"Failing Banks min year {years[0]} > 1870"
+    assert years[1] >= 2020, f"Failing Banks max year {years[1]} < 2020"
 
 
-def test_robin_crosswalk_count(db):
-    count = db.execute("SELECT COUNT(*) FROM robin_crosswalk").fetchone()[0]
-    assert count >= 14000, f"Robin crosswalk {count} < 14,000"
+def test_fb_crosswalk_count(db):
+    count = db.execute("SELECT COUNT(*) FROM fb_crosswalk").fetchone()[0]
+    assert count >= 14000, f"Failing Banks crosswalk {count} < 14,000"
 
 
 def test_bhc_ownership_count(db):

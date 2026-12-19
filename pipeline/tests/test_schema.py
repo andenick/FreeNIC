@@ -11,11 +11,11 @@ MAIN_TABLES = [
     "variable_crosswalk",
     "fdic_history",
     "fred_series",
-    "robin_panel_base",  # W4 footgun guard: robin_panel was renamed to robin_panel_base;
-                         # the public 'robin_panel' is now a guarded VIEW (see VIEWS below).
-    "robin_deposits_historical",
-    "robin_deposits_modern",
-    "robin_crosswalk",
+    "fb_panel_base",  # W4 footgun guard: fb_panel was renamed to fb_panel_base;
+                         # the public 'fb_panel' is now a guarded VIEW (see VIEWS below).
+    "fb_deposits_historical",
+    "fb_deposits_modern",
+    "fb_crosswalk",
     "bhc_ownership",
     "sector_groupings",
     "stress_scenarios_domestic",
@@ -34,9 +34,9 @@ VIEWS = [
     "variable_dictionary", "bank_failures_enriched",
     "deposit_market_share", "stress_test_summary",
     "cross_source_financials",
-    "robin_panel_enriched", "failure_timeline",
-    # W4 footgun guards (scripts/48): robin_panel is now a guarded view; occ split views.
-    "robin_panel", "occ_1867_1904", "occ_clv_1863_1941",
+    "fb_panel_enriched", "failure_timeline",
+    # W4 footgun guards (scripts/48): fb_panel is now a guarded view; occ split views.
+    "fb_panel", "occ_1867_1904", "occ_clv_1863_1941",
 ]
 
 PARQUET_FILES = [
@@ -54,12 +54,12 @@ PARQUET_FILES = [
     "catalog_data_sources.parquet",
     "fdic_history.parquet",
     "fred_series.parquet",
-    # W4 footgun guard: robin_panel is now a guarded VIEW (not exported); the base
-    # table robin_panel_base is what gets the parquet. robin_panel.parquet removed.
-    "robin_panel_base.parquet",
-    "robin_deposits_historical.parquet",
-    "robin_deposits_modern.parquet",
-    "robin_crosswalk.parquet",
+    # W4 footgun guard: fb_panel is now a guarded VIEW (not exported); the base
+    # table fb_panel_base is what gets the parquet. fb_panel.parquet removed.
+    "fb_panel_base.parquet",
+    "fb_deposits_historical.parquet",
+    "fb_deposits_modern.parquet",
+    "fb_crosswalk.parquet",
     "bhc_ownership.parquet",
     "sector_groupings.parquet",
     "stress_scenarios_domestic.parquet",

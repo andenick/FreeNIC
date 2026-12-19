@@ -1,4 +1,4 @@
-"""Privacy-preserving client identity hashing (Carson Telemetry Standard §3, §6).
+"""Privacy-preserving client identity hashing (Telemetry Standard §3, §6).
 
 client_id = sha256(client_ip + daily_salt)[:16]
 

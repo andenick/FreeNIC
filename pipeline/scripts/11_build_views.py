@@ -249,10 +249,10 @@ def main():
         WHERE xw.concept IS NOT NULL
     """)
 
-    # 9. robin_panel_enriched: Robin panel joined with crosswalk for RSSD linkage
-    print("  Creating robin_panel_enriched view...")
+    # 9. fb_panel_enriched: Failing Banks panel joined with crosswalk for RSSD linkage
+    print("  Creating fb_panel_enriched view...")
     con.execute("""
-        CREATE OR REPLACE VIEW robin_panel_enriched AS
+        CREATE OR REPLACE VIEW fb_panel_enriched AS
         SELECT
             rp.*,
             xw.rssd_id,
@@ -261,11 +261,11 @@ def main():
             xw.match_confidence,
             xw.entity_type AS ffiec_entity_type,
             xw.rssd_id_bhc
-        FROM robin_panel rp
-        LEFT JOIN robin_crosswalk xw ON rp.bank_id = xw.bank_id_robin
+        FROM fb_panel rp
+        LEFT JOIN fb_crosswalk xw ON rp.bank_id = xw.bank_id_fb
     """)
 
-    # 10. failure_timeline: Combined Robin failures + FDIC bank_failures
+    # 10. failure_timeline: Combined Failing Banks failures + FDIC bank_failures
     print("  Creating failure_timeline view...")
     con.execute("""
         CREATE OR REPLACE VIEW failure_timeline AS
@@ -287,8 +287,8 @@ def main():
             bf.closing_date AS fdic_closing_date,
             bf.acquiring_institution,
             bf.fund
-        FROM robin_panel rp
-        LEFT JOIN robin_crosswalk xw ON rp.bank_id = xw.bank_id_robin
+        FROM fb_panel rp
+        LEFT JOIN fb_crosswalk xw ON rp.bank_id = xw.bank_id_fb
         LEFT JOIN bank_failures bf ON xw.fdic_cert = bf.cert
         WHERE rp.failed_bank = 1
     """)
@@ -297,7 +297,7 @@ def main():
     print("\n  Verifying views...")
     views = ['bhcf_enriched', 'current_hierarchy', 'entity_summary', 'variable_dictionary',
              'bank_failures_enriched', 'deposit_market_share', 'stress_test_summary',
-             'cross_source_financials', 'robin_panel_enriched', 'failure_timeline']
+             'cross_source_financials', 'fb_panel_enriched', 'failure_timeline']
     for v in views:
         try:
             count = con.execute(f"SELECT COUNT(*) FROM {v} LIMIT 1").fetchone()[0]

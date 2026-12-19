@@ -77,7 +77,7 @@ exactly: hist M1–M4 IS = **0.6834 / 0.8038 / 0.8229 / 0.8641**; modern M1–M4
 | Term | Baseline | Ours | Note |
 |---|---|---|---|
 | modern M3 LPM `noncore×income` | −4.2864 | −4.6315 | dominant negative, **stronger** in ours |
-| modern M3 **logit** `noncore×income` | −47.76 | −49.68 | same sign/magnitude class; the exact −69.6 lives in `study_12_correia_definitive`'s full logit spec, not this AUC engine |
+| modern M3 **logit** `noncore×income` | −47.76 | −49.68 | same sign/magnitude class; the exact −69.6 lives in the full logit specification of the cited Failing Banks study, not this AUC engine |
 | hist M3 LPM `noncore×surplus` | −0.9228 | −0.9355 | preserved |
 | modern M1 solvency `income_ratio` | −0.7346 | −0.9430 | sig. negative, preserved |
 | hist M1 solvency `surplus_ratio` | −0.0339 | −0.0340 | 3-sig-fig match |
@@ -138,7 +138,7 @@ classified, documented divergences.
 ### Provenance
 - STUDY_11 engine (unmodified): `<CLV STUDY_11 reproduction>/python/clv_auc_port.py`
 - Baseline analysis panel: `.../CLV_Reconstruction/stata/dataclean/temp_reg_data.dta` (964,052 obs)
-- Our panels: `<workspace>/freenic/Outputs/reconstruction/{finhist_equivalent_1863_1941, luck_core_1959_1975, luck_equivalent_1976_2026}.parquet`
+- Our panels: `<OUTPUT_ROOT>/reconstruction/{finhist_equivalent_1863_1941, luck_core_1959_1975, luck_equivalent_1976_2026}.parquet`
 - Gates (regressor cell validation): `.../reconstruction/validation/gate_result_{1959_1975,finhist}.json` (PASS, 99.98% / 99.71% EXACT)
 - Adapted engine + raw results: `<scratch>/{v1_tri_engine.py, v1_results.json}`
 - Crosswalk source: `.../CLV_Reconstruction/r/sources/call-reports-modern.dta` (READ-ONLY)

@@ -1,12 +1,12 @@
 # carson-telemetry
 
-Shared, privacy-first **usage telemetry** for every Carson-hosted API / MCP / website.
-Reference implementation of the **Carson Telemetry Standard v1.0**
-(the Carson telemetry standard). This is the Layer-3 contract:
+Shared, privacy-first **usage telemetry** for every self-hosted API / MCP / website.
+Reference implementation of the **Telemetry Standard v1.0**
+(the telemetry standard). This is the Layer-3 contract:
 every hosted endpoint emits exactly one `usage_events` row per invocation into a
 single SQLite DB.
 
-> No service ships on the Carson box without Layer-3 telemetry. This is a deploy gate.
+> No service ships on the deploy box without Layer-3 telemetry. This is a deploy gate.
 
 ## What it gives you
 

@@ -4,13 +4,13 @@ Re-exports ONLY the changed tables to Outputs/parquet/ using the project's own
 robust exporter (export_helpers.export_table) on a READ-ONLY DB connection:
   * the 16 W2 tables that gained a row-level `source`/`source_dataset` column,
   * occ_historical (W2 label standardization occ -> occ_historical),
-  * robin_panel_base (W4 rename; NEW parquet),
+  * fb_panel_base (W4 rename; NEW parquet),
   * freenic_manifest (W3 new metadata table; NEW parquet).
 It does NOT touch the billion-row fact tables (call_report_filings, bhcf_filings,
 luck_call_reports, fdic_financials) nor any unchanged table.
 
-It also REMOVES the stale Outputs/parquet/robin_panel.parquet because robin_panel
-is now a VIEW (views are not exported), superseded by robin_panel_base.parquet.
+It also REMOVES the stale Outputs/parquet/fb_panel.parquet because fb_panel
+is now a VIEW (views are not exported), superseded by fb_panel_base.parquet.
 
 Row-count parity is asserted for each re-exported parquet vs the live table.
 """
@@ -26,23 +26,23 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 from utils import DB_PATH, OUTPUTS_DIR  # noqa: E402
 import export_helpers as eh  # noqa: E402
 
-# Changed tables (schema is 'main' for all). robin_panel intentionally absent (now a view).
+# Changed tables (schema is 'main' for all). fb_panel intentionally absent (now a view).
 CHANGED = [
     "branches", "relationships", "transformations", "nic_attributes_ext",
     "nic_entity_identifiers", "institution_attributes", "cdr_unrealized_losses",
     "stress_scenarios", "stress_scenarios_domestic", "stress_scenarios_international",
     "fdic_history", "fdic_sdi_features", "hmda_summary", "ncua_cu_directory",
-    "robin_deposits_historical", "robin_deposits_modern",
+    "fb_deposits_historical", "fb_deposits_modern",
     "occ_historical",        # W2 label fix
-    "robin_panel_base",      # W4 rename (new parquet)
+    "fb_panel_base",      # W4 rename (new parquet)
     "freenic_manifest",      # W3 new table (new parquet)
 ]
 
-# Sort keys (match 12_export_parquet where defined; robin_panel_base keeps old robin_panel key).
+# Sort keys (match 12_export_parquet where defined; fb_panel_base keeps old fb_panel key).
 SORT_KEYS = {
     "occ_historical": "bank_id, report_date",
     "fdic_sdi_features": "rssd_id, year",
-    "robin_panel_base": "bank_id, year",
+    "fb_panel_base": "bank_id, year",
     "relationships": "rssd_parent, rssd_offspring",
     "transformations": "rssd_successor, dt_trans",
     "ncua_cu_directory": "cu_number",
@@ -83,13 +83,13 @@ def main() -> None:
             ok += 1
     con.close()
 
-    # Remove stale robin_panel.parquet (robin_panel is now a VIEW).
-    stale = parquet_dir / "robin_panel.parquet"
+    # Remove stale fb_panel.parquet (fb_panel is now a VIEW).
+    stale = parquet_dir / "fb_panel.parquet"
     if stale.exists():
         sz = stale.stat().st_size
         stale.unlink()
-        print(f"  removed stale robin_panel.parquet ({sz/1e6:.1f} MB) -- now a view")
-        markers.pop("robin_panel", None)
+        print(f"  removed stale fb_panel.parquet ({sz/1e6:.1f} MB) -- now a view")
+        markers.pop("fb_panel", None)
         eh.save_markers(parquet_dir, markers)
 
     print(f"\n[W7] done: {ok} re-exported+verified, {err} problems.")

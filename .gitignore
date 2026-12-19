@@ -48,3 +48,6 @@ Thumbs.db
 *.bak
 *.bak-*
 .snapshots/
+
+# Generated refresh state (local paths and notes); regenerate locally, never commit.
+pipeline/REFRESH_STATE.json

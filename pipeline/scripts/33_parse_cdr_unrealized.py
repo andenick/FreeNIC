@@ -133,7 +133,7 @@ def parse_zip(zp: Path) -> pd.DataFrame:
 
 def _write_table(panel):
     """WS1 (2026-05-31): persist the CDR panel as the canonical freeNIC table
-    `cdr_unrealized_losses` (the Volcker parquet is kept for CLV consumers)."""
+    `cdr_unrealized_losses` (the legacy parquet is kept for CLV consumers)."""
     import duckdb
     from utils import DB_PATH, log_ingestion
     _w = duckdb.connect(str(DB_PATH))

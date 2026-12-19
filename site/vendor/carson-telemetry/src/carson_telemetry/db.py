@@ -1,6 +1,6 @@
-"""SQLite WAL-mode event store for Carson telemetry.
+"""SQLite WAL-mode event store for usage telemetry.
 
-Implements the storage half of the Carson Telemetry Standard v1.0 §3:
+Implements the storage half of the Telemetry Standard v1.0 §3:
 single SQLite DB per box, WAL mode, table ``usage_events`` with the exact
 column set from the event contract, indexed on ``(service, ts)`` and
 ``(service, endpoint)``. The nightly rollup (``rollup.py``) creates and fills

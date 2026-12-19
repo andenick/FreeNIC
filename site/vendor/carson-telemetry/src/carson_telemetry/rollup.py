@@ -1,4 +1,4 @@
-"""Nightly rollup + retention prune (Carson Telemetry Standard §5).
+"""Nightly rollup + retention prune (Telemetry Standard §5).
 
 Aggregates raw ``usage_events`` into ``usage_daily(service, surface, endpoint,
 day, count, uniq, err, p95)`` and prunes raw events older than the retention

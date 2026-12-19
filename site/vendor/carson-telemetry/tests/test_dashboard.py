@@ -53,4 +53,4 @@ def test_dashboard_app_builds_and_serves(telemetry_env):
     assert r.json()["total_calls"] == 4
     html = client.get("/")
     assert html.status_code == 200
-    assert "Carson Telemetry" in html.text
+    assert "Estate Telemetry" in html.text

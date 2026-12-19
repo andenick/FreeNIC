@@ -86,20 +86,20 @@ FDIC_SDI_CROSSWALK = [
     ("AOA", "fdic_financials", None, "all_other_assets", "probable", "All other assets"),
 ]
 
-ROBIN_CROSSWALK = [
-    # Robin panel variables → MDRM / concepts
-    ("assets", "robin_panel", "RCFD2170", "total_assets", "exact", "Total assets"),
-    ("deposits", "robin_panel", "RCFD2200", "total_deposits", "exact", "Total deposits"),
-    ("loans", "robin_panel", "RCFD1400", "total_loans", "probable", "Total loans"),
-    ("equity", "robin_panel", "RCFD3210", "total_equity", "exact", "Total equity capital"),
-    ("capital", "robin_panel", None, "capital", "probable", "Capital (pre-Basel definition varies)"),
-    ("demand_deposits", "robin_panel", "RCFD2210", "demand_deposits", "exact", "Demand deposits"),
-    ("time_deposits", "robin_panel", "RCON2604", "time_deposits", "probable", "Time deposits"),
-    ("surplus", "robin_panel", "RCFD3230", "surplus", "exact", "Surplus"),
-    ("oreo", "robin_panel", "RCFD2150", "oreo", "exact", "Other real estate owned"),
-    ("failed_bank", "robin_panel", None, "failure_indicator", "metadata", "Binary failure flag (0/1)"),
-    ("run", "robin_panel", None, "bank_run_indicator", "metadata", "Bank run indicator"),
-    ("time_to_fail", "robin_panel", None, "time_to_failure", "metadata", "Years until failure"),
+FB_CROSSWALK = [
+    # Failing Banks panel variables → MDRM / concepts
+    ("assets", "fb_panel", "RCFD2170", "total_assets", "exact", "Total assets"),
+    ("deposits", "fb_panel", "RCFD2200", "total_deposits", "exact", "Total deposits"),
+    ("loans", "fb_panel", "RCFD1400", "total_loans", "probable", "Total loans"),
+    ("equity", "fb_panel", "RCFD3210", "total_equity", "exact", "Total equity capital"),
+    ("capital", "fb_panel", None, "capital", "probable", "Capital (pre-Basel definition varies)"),
+    ("demand_deposits", "fb_panel", "RCFD2210", "demand_deposits", "exact", "Demand deposits"),
+    ("time_deposits", "fb_panel", "RCON2604", "time_deposits", "probable", "Time deposits"),
+    ("surplus", "fb_panel", "RCFD3230", "surplus", "exact", "Surplus"),
+    ("oreo", "fb_panel", "RCFD2150", "oreo", "exact", "Other real estate owned"),
+    ("failed_bank", "fb_panel", None, "failure_indicator", "metadata", "Binary failure flag (0/1)"),
+    ("run", "fb_panel", None, "bank_run_indicator", "metadata", "Bank run indicator"),
+    ("time_to_fail", "fb_panel", None, "time_to_failure", "metadata", "Years until failure"),
 ]
 
 # cdr_unrealized_losses fields -> MDRM (FFIEC CDR Public bulk; values in $ thousands).
@@ -152,7 +152,7 @@ def main():
     """)
 
     # Insert all crosswalk entries
-    all_entries = LUCK_CROSSWALK + FDIC_SDI_CROSSWALK + ROBIN_CROSSWALK + DFAST_CROSSWALK + CDR_CROSSWALK
+    all_entries = LUCK_CROSSWALK + FDIC_SDI_CROSSWALK + FB_CROSSWALK + DFAST_CROSSWALK + CDR_CROSSWALK
     for entry in all_entries:
         con.execute("""
             INSERT INTO variable_crosswalk

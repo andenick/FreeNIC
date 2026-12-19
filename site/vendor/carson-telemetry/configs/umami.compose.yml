@@ -1,4 +1,4 @@
-# Umami — privacy-friendly, cookieless web analytics (Carson Telemetry Standard
+# Umami — privacy-friendly, cookieless web analytics (Telemetry Standard
 # Layer 2, websites only). Default Layer-2 choice; bind/expose Tailscale-only.
 #
 # Image is PINNED. Generate APP_SECRET once (openssl rand -base64 32) and put it,

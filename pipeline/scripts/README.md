@@ -28,8 +28,8 @@
 25_ingest_fdic_history.py  FDIC institution history (582K events)
 26_ingest_ncua.py     NCUA 5300 credit-union call reports (14.8M cells, 4,550 CUs, 2024Q4) — SCOPE EXPANSION beyond FDIC/BHC
 27_ingest_fed_h8.py   FRED banking + macro series (75K obs, 15 series)
-28_ingest_robin_panel.py  Failing Banks panel (2.87M obs, 1863-2024)
-29_ingest_volcker_catalogs.py  Bank-identifier crosswalk, BHC hierarchy, sector groupings
+28_ingest_fb_panel.py  Failing Banks panel (2.87M obs, 1863-2024)
+29_ingest_bank_catalogs.py  Bank-identifier crosswalk, BHC hierarchy, sector groupings
 30_ingest_stress_scenarios.py  Fed stress test scenario definitions (452 rows)
 30_build_public_luck_panel.py  Public luck-equivalent panel builder (writes to OUTPUT_ROOT)
 31_build_sdi_feature_panel.py  SDI feature panel -> fdic_sdi_features (413K rows, 1984-2025)
@@ -37,7 +37,7 @@
 33_parse_cdr_unrealized.py     CDR parser -> cdr_unrealized_losses (46.9K rows, 2019-2025)
 34_ingest_sec_edgar.py         SEC EDGAR CIK<->bank/BHC crosswalk -> sec_cik_crosswalk (371 rows; XBRL frames + submissions SIC filter via data.sec.gov; www.sec.gov Akamai-blocked) — additive, not yet wired into gates
 35_ingest_hmda.py              CFPB HMDA mortgage-lending institution×year summary -> hmda_summary ((lei, activity_year, loan_purpose) w/ count + amount_000s; 2022-2023; CFPB HMDA Data Browser API filers + per-LEI loan-purpose aggregations; best-effort LEI->RSSD name crosswalk). SUMMARY not full LAR; ADJACENT to the call-report core. — additive, not yet wired into gates
-45_build_clean_bank_panel.py   CANONICAL clean bank panel -> clean_bank_panel (1.11M rows, 1863-2026, annual). From-raw nominal+real $ LEVELS (base 1990=100), 3 strata (occ_historical_clv + luck_wide + sched_call). THE fix for robin_panel's uncalibrated absolute-$. Read-only build conn + CREATE OR REPLACE TABLE (the 31_build pattern); deterministic/byte-stable (sha d0fb7c8d); unit-gate verified (JPM-2008 $1.7462T, SVB $209.0B, occ-1929 $1.80B). Wired into 12 (export) + 13 (validate check 8b). Reuse of Bev Testing r2_build_clv_panel.py. finhist historical-call v2.10.0 (2026-03-31), arXiv:2506.06082.
+45_build_clean_bank_panel.py   CANONICAL clean bank panel -> clean_bank_panel (1.11M rows, 1863-2026, annual). From-raw nominal+real $ LEVELS (base 1990=100), 3 strata (occ_historical_clv + luck_wide + sched_call). THE fix for fb_panel's uncalibrated absolute-$. Read-only build conn + CREATE OR REPLACE TABLE (the 31_build pattern); deterministic/byte-stable (sha d0fb7c8d); unit-gate verified (JPM-2008 $1.7462T, SVB $209.0B, occ-1929 $1.80B). Wired into 12 (export) + 13 (validate check 8b). Reuse of Bev Testing r2_build_clv_panel.py. finhist historical-call v2.10.0 (2026-03-31), arXiv:2506.06082.
 ```
 
 > **Intentional 30-prefix overlap:** the four fair-value/feature builders

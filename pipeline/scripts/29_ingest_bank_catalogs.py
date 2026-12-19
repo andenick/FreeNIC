@@ -22,23 +22,23 @@ def ingest_crosswalk(con):
     """Ingest the bank-identifier crosswalk (Failing Banks bank_id ↔ FFIEC RSSD ↔ FDIC cert)."""
     csv_path = str(CATALOGS / "bank_identifier_crosswalk.csv").replace("\\", "/")
 
-    con.execute("DROP TABLE IF EXISTS robin_crosswalk")
+    con.execute("DROP TABLE IF EXISTS fb_crosswalk")
     con.execute(f"""
-        CREATE TABLE robin_crosswalk AS
+        CREATE TABLE fb_crosswalk AS
         SELECT
-            CAST(bank_id_robin AS INTEGER) AS bank_id_robin,
-            CAST(charter_robin AS INTEGER) AS charter_robin,
+            CAST(bank_id_fb AS INTEGER) AS bank_id_fb,
+            CAST(charter_fb AS INTEGER) AS charter_fb,
             CAST(rssd_id AS INTEGER) AS rssd_id,
             CAST(fdic_cert AS INTEGER) AS fdic_cert,
-            canonical_name_robin,
+            canonical_name_fb,
             name_ffiec,
-            city_robin,
+            city_fb,
             city_ffiec,
             state_abbrev,
             match_method,
             CAST(match_confidence AS DOUBLE) AS match_confidence,
-            CAST(robin_year_min AS INTEGER) AS robin_year_min,
-            CAST(robin_year_max AS INTEGER) AS robin_year_max,
+            CAST(fb_year_min AS INTEGER) AS fb_year_min,
+            CAST(fb_year_max AS INTEGER) AS fb_year_max,
             CAST(ffiec_year_start AS INTEGER) AS ffiec_year_start,
             CAST(ffiec_year_end AS INTEGER) AS ffiec_year_end,
             entity_type,
@@ -48,12 +48,12 @@ def ingest_crosswalk(con):
         FROM read_csv_auto('{csv_path}', header=true)
     """)
 
-    count = con.execute("SELECT COUNT(*) FROM robin_crosswalk").fetchone()[0]
+    count = con.execute("SELECT COUNT(*) FROM fb_crosswalk").fetchone()[0]
     matched = con.execute("""
-        SELECT COUNT(*) FROM robin_crosswalk xw
+        SELECT COUNT(*) FROM fb_crosswalk xw
         JOIN institutions i ON xw.rssd_id = i.rssd_id
     """).fetchone()[0]
-    print(f"  robin_crosswalk: {count:,} rows ({matched:,} matched to institutions)")
+    print(f"  fb_crosswalk: {count:,} rows ({matched:,} matched to institutions)")
     return count
 
 

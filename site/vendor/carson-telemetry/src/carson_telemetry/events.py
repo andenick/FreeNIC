@@ -1,4 +1,4 @@
-"""Event dataclass + validation (Carson Telemetry Standard §3, §6).
+"""Event dataclass + validation (Telemetry Standard §3, §6).
 
 An ``Event`` mirrors the §3 contract one-for-one. ``validate()`` enforces the
 privacy/size rules: ``surface`` is constrained, ``meta`` must be

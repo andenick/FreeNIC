@@ -55,7 +55,7 @@ _TABLES: list[dict] = [
         "table": "bank_failures",
         "group": "Core slice tables",
         "title": "Bank failures",
-        "desc": "FDIC + Robin real bank-failure records, 1934–2026 (the full real table).",
+        "desc": "FDIC + Failing Banks real bank-failure records, 1934–2026 (the full real table).",
     },
     {
         "table": "fred_series",
@@ -310,7 +310,7 @@ def _bulk_readme() -> str:
         "https://freenic.org/methodology for full provenance and scope.\n\n"
         "Contents (each table, two formats: CSV + Parquet)\n"
         "-------------------------------------------------\n"
-        f"  bank_failures            FDIC + Robin failures, 1934-{fail_end}\n"
+        f"  bank_failures            FDIC + Failing Banks failures, 1934-{fail_end}\n"
         "  fred_series              Fed/FRED banking observations\n"
         "  institutions_active      active institutions only\n"
         "  agg_failures_by_year     precomputed: failures/assets/loss per year\n"

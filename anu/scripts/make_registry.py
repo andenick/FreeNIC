@@ -377,7 +377,7 @@ entry(
     "https://github.com/andenick/failing-banks", "MIT", "public",
     "2026-05-19",
     "Catalog CSV ingested and normalized.",
-    ["29_ingest_volcker_catalogs.py"],
+    ["29_ingest_bank_catalogs.py"],
     ["csv_load"],
     "ownership percentages",
     "snapshot", {"start": "2026", "end": "2026"}, "verified", "")
@@ -472,9 +472,9 @@ entry(
     "Sourced span extends to 2023Q1; the served table is the slimmed core. "
     "The raw DTA files are the authors' public replication files.")
 
-# -------------------------------------------------------- Failing Banks (Robin)
+# -------------------------------------------------------- Failing Banks
 entry(
-    "FB_PANEL", "robin_panel_base.parquet", "Failing Banks panel",
+    "FB_PANEL", "fb_panel_base.parquet", "Failing Banks panel",
     "Failing Banks Annual Panel 1863-2024",
     "Annual panel of ALL US banks (failed + surviving) from the Correia-"
     "Luck-Verner Failing Banks database repackaging: 2.87M bank-year "
@@ -484,7 +484,7 @@ entry(
     "https://github.com/andenick/failing-banks", "MIT", "public",
     "2026-05-19",
     "Processed panel CSVs loaded verbatim (no recomputation).",
-    ["28_ingest_robin_panel.py"],
+    ["28_ingest_fb_panel.py"],
     ["csv_load"],
     "USD and ratios as published (see the source repo codebook)",
     "annual", {"start": "1863", "end": "2024"}, "verified",
@@ -492,7 +492,7 @@ entry(
     "conversion scripts in the public source repo.")
 
 entry(
-    "FB_DEPOSITS_HIST", "robin_deposits_historical.parquet",
+    "FB_DEPOSITS_HIST", "fb_deposits_historical.parquet",
     "Failing Banks panel",
     "Deposits Before Failure - Historical Era 1864-1935",
     "Pre-FDIC-era deposit dynamics for failing banks: 2,961 rows.",
@@ -500,12 +500,12 @@ entry(
     "https://github.com/andenick/failing-banks", "MIT", "public",
     "2026-05-19",
     "CSV loaded verbatim.",
-    ["28_ingest_robin_panel.py"], ["csv_load"],
+    ["28_ingest_fb_panel.py"], ["csv_load"],
     "USD deposits",
     "event", {"start": "1864", "end": "1935"}, "verified", "")
 
 entry(
-    "FB_DEPOSITS_MODERN", "robin_deposits_modern.parquet",
+    "FB_DEPOSITS_MODERN", "fb_deposits_modern.parquet",
     "Failing Banks panel",
     "Deposits Before Failure - Modern Era 1993-2023",
     "Modern-era deposit run-up dynamics with run indicators: 547 rows.",
@@ -513,12 +513,12 @@ entry(
     "https://github.com/andenick/failing-banks", "MIT", "public",
     "2026-05-19",
     "CSV loaded verbatim.",
-    ["28_ingest_robin_panel.py"], ["csv_load"],
+    ["28_ingest_fb_panel.py"], ["csv_load"],
     "USD deposits",
     "event", {"start": "1993", "end": "2023"}, "verified", "")
 
 entry(
-    "FB_CROSSWALK", "robin_crosswalk.parquet", "Failing Banks catalogs",
+    "FB_CROSSWALK", "fb_crosswalk.parquet", "Failing Banks catalogs",
     "Bank Identifier Crosswalk (Failing Banks bank_id <-> RSSD <-> FDIC cert)",
     "14,287 bank_id-to-RSSD-to-FDIC-cert mappings linking the Failing Banks "
     "panel identifiers to the regulatory universes.",
@@ -526,7 +526,7 @@ entry(
     "https://github.com/andenick/failing-banks", "MIT", "public",
     "2026-05-19",
     "Catalog CSV ingested.",
-    ["29_ingest_volcker_catalogs.py"], ["csv_load"],
+    ["29_ingest_bank_catalogs.py"], ["csv_load"],
     "identifiers",
     "snapshot", {"start": "2026", "end": "2026"}, "verified", "")
 
@@ -538,7 +538,7 @@ entry(
     "https://github.com/andenick/failing-banks", "MIT", "public",
     "2026-05-19",
     "Catalog CSV ingested.",
-    ["29_ingest_volcker_catalogs.py"], ["csv_load"],
+    ["29_ingest_bank_catalogs.py"], ["csv_load"],
     "classifications",
     "snapshot", {"start": "2026", "end": "2026"}, "verified", "")
 

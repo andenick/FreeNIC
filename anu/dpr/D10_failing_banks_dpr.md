@@ -1,14 +1,14 @@
 # D10: Failing Banks panel (Correia-Luck-Verner repackaging) — Data Provenance Record
 
 ## What this covers
-- `robin_panel_base` (2,867,936 rows) — annual panel of ALL US banks (failed
+- `fb_panel_base` (2,867,936 rows) — annual panel of ALL US banks (failed
   + surviving), 1863–2024: 156 variables of financial data, failure
   indicators, macro context, computed ratios. Partially fills the 1905–1958
   coverage gap.
-- `robin_deposits_historical` (2,961 rows) — pre-FDIC-era deposit dynamics.
-- `robin_deposits_modern` (547 rows) — modern-era deposit run-up with run
+- `fb_deposits_historical` (2,961 rows) — pre-FDIC-era deposit dynamics.
+- `fb_deposits_modern` (547 rows) — modern-era deposit run-up with run
   indicators.
-- `robin_crosswalk` (14,287), `bhc_ownership` (36,668), `sector_groupings`
+- `fb_crosswalk` (14,287), `bhc_ownership` (36,668), `sector_groupings`
   (16,548) — identifier and structure catalogs from the same database.
 
 ## Source

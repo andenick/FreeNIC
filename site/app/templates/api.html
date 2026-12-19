@@ -143,16 +143,16 @@ python Technical/freenic_mcp/server.py{% endraw %}{% endfilter %}</code></pre>
   </div>
 </section>
 
-<!-- Robin relationship -------------------------------------------------- -->
+<!-- Companion series API -------------------------------------------------- -->
 <section class="prose">
-  <h2>FreeNIC and Robin</h2>
-  <p class="note">FreeNIC sits alongside <b>Robin</b>, the heterodata series API. The division of
-     labour: <b>Robin is the series API</b> — curated, versioned individual data series with
+  <h2>FreeNIC and the series API</h2>
+  <p class="note">FreeNIC sits alongside a companion <b>series API</b>. The division of
+     labour: <b>the series API serves single series</b> — curated, versioned individual data series with
      citation/provenance, fetched one series at a time; <b>FreeNIC is the banking-data bulk / SQL
      layer</b> — the full regulatory microdata warehouse you query relationally (joins across call
-     reports, filings, failures, identity crosswalks). They are complementary: Robin for "give me this
+     reports, filings, failures, identity crosswalks). They are complementary: the series API for "give me this
      series with its lineage," FreeNIC for "let me run SQL across the whole banking panel." A future
-     Robin↔FreeNIC bridge (FreeNIC's banking series surfaced through the Robin API) is anticipated but
+     bridge between the two (FreeNIC's banking series surfaced through the series API) is anticipated but
      is not part of this release.</p>
 </section>
 

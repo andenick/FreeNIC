@@ -179,7 +179,7 @@ shared chrome (`base.html`, `action-footer.html`) sets `window.ARK_TRACK.endpoin
 Previously there was **no `/__track` route**, so those triad beacons 404'd (no-op). Fix (2026-07-14):
 a local **`POST /__track`** route that drains the advisory body and returns **`204`** (see
 `app/main.py::track_beacon`). The middleware captures the beacon as a normal L3 event; the client gets
-a clean 204. This mirrors the sibling FastAPI site `deploy/shaikh`. We chose the **same-origin 204
+a clean 204. This mirrors a sibling FastAPI site. We chose the **same-origin 204
 sink** over repointing `ark-track` at the hub Layer-2 collector because freenic has a backend that
 already ingests L3 events — the sink keeps telemetry same-origin with no cross-origin/CORS dependency.
 No cookies, no PII; honors DNT/GPC (the kit `ark-track.js`/`ark-triad.js` bail on Do-Not-Track).
